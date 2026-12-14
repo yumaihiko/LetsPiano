@@ -54,17 +54,19 @@ main:fullscreen #stage{height:calc(100dvh - 402px)}
 @media(max-width:850px){#tools{padding:10px}#stage{height:36dvh}#tools button,#tools select{padding:0 7px;font-size:12px}.all .key b,.all .key small,.all .note{font-size:8px}.all .black b{display:none}}
 @media(max-width:580px){#tools{justify-content:center}#range{min-width:72px}#tools .row{gap:4px}.all .key small{display:none}#stage #score,#stage #status{font-size:10px;padding:4px}#stage{height:32dvh}.all .note{font-size:7px}footer{padding:5px 12px 10px}.key b{padding:2px}#settings{padding:14px}}
 
-#zones{display:flex;gap:5px}
-#zones button{font-size:12px;padding:0 9px}
-#low,.key.low b{color:#65e3d0}#high,.key.high b{color:#ffb991}
+#zones{display:flex;gap:10px}
+#zones label{display:flex;align-items:center;gap:6px;font-size:13px}
+#zones select{color:inherit;padding:0 6px}
+#zones label:first-child,.key.low b{color:#65e3d0}
+#zones label:last-child,.key.high b{color:#ffb991}
 .key.low:not(.black) b{color:#106d63}.key.high:not(.black) b{color:#9c4615}
-.key.low,.key.high{filter:none!important}
-.key.low{border-bottom:3px solid #56c3b4}.key.high{border-bottom:3px solid #ffa977}
-#zones button[aria-pressed=true]{background:#e1d5ff;color:#221739}
-#zones button:disabled{opacity:.4}
-.note em{font:700 12px Arial;position:absolute;top:2px;left:0;width:100%;text-align:center}
-.note.side{min-height:29px;padding-bottom:2px}
-#layerInfo{font-size:13px;color:#cec9df;line-height:1.55}
+.key.bound.low{border-bottom:4px solid #56c3b4}.key.bound.high{border-bottom:4px solid #ffa977}
+#mapping h3{grid-column:1/-1;margin:0;font-size:14px}
+#mapping h3:first-child{color:#65e3d0}#mapping h3:not(:first-child){color:#ffb991}
+#settings{max-height:92dvh}
+#settings .row:first-child{position:sticky;top:-15px;background:#212132;padding:6px 0;z-index:2}
+#handsNow{font-variant-numeric:tabular-nums;color:#dfd4ff}
+@media(max-width:1070px){#tools{justify-content:center;gap:8px}#tools #zones select{font-size:12px}}
 @media(max-width:945px){#tools{justify-content:center;gap:7px}#zones{order:3;width:100%;justify-content:center}}
 </style>
 <header><div class="row"><div class="logo"><i></i><i></i><i></i></div><strong>Lets<span>Piano</span></strong></div>
@@ -77,19 +79,18 @@ main:fullscreen #stage{height:calc(100dvh - 402px)}
 <div id="stage"><canvas></canvas><div id="roll"></div><div id="status"></div><div id="score"></div></div>
 <div id="keys"></div>
 <div id="tools"><div class="row"><button id="wide">全琴 88 鍵</button><button id="prev" aria-label="降低八度">←</button><span id="range"></span><button id="next" aria-label="升高八度">→</button></div>
-<div id="zones"><button id="low"></button><button id="high"></button></div>
+<div id="zones"><label>左手<select id="low" aria-label="左手音域"></select></label><label>右手<select id="high" aria-label="右手音域"></select></label></div>
 <div class="row"><button id="pedal">延音 · Shift</button><button id="gear" data-icon="gear">按鍵設定</button></div></div>
-<footer><div class="row"><span data-icon="volume"></span><input type="range" id="vol" aria-label="音量" value="65"></div><div class="hint"><kbd>Space</kbd>　播放 / 暫停　　 <kbd>←</kbd> <kbd>→</kbd>　切換音域</div><div id="time"></div></footer>
+<footer><div class="row"><span data-icon="volume"></span><input type="range" id="vol" aria-label="音量" value="65"></div><div class="hint"><kbd>Space</kbd>　播放 / 暫停　　 <span id="handsNow">雙手和弦</span></div><div id="time"></div></footer>
 </main><p id="msg" role="alert"></p>
 <dialog id="helpBox"><h2>開始彈琴</h2>
 <p>按 Space 開始或暫停，Esc 重新開始。彩色音符到達發光線時，按對應字母、數字或直接點琴鍵。</p>
 <p>節奏挑戰會自動跳過漏音，容許前後 180 毫秒。等音練習會等你彈啱先行，和弦可以逐粒按。自動演奏可試聽，自由彈奏可隨意練習。</p>
-<p>全琴有 88 鍵。底部有色線係電腦鍵盤目前控制嘅範圍。用 ← → 切換音域，或點「放大琴鍵」。按住 Ctrl 彈左邊低音，Alt 彈右邊高音，放手返回。音符上嘅 ↓ 代表低音，↑ 代表高音。亦可以點低音或高音掣鎖定，再點解除。按住 Shift 延音，亦可點延音掣鎖定。</p>
+<p>左手青色底線，右手橙色底線。兩邊可以同時按，亦可各自放開。預設同時按 Z、Q、E、T，就係左手 C3 配右手 C4、E4、G4。按住 Shift 延音。</p>
+<p>可分別揀左右手音域，或按 ← → 一齊移動。放大時兩組琴鍵會並排，中間相隔嘅音會隱藏。全琴模式可直接點選其餘琴鍵。匯入琴譜時會按音符分佈建議左右手音域。</p>
 <p>匯入 MIDI 或未壓縮 MusicXML（最多 5 MB），只在本機處理。拖動進度條重練指定位置。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
 <dialog id="settings"><div class="row"><h2>按鍵設定</h2><button id="done" class="primary">完成</button></div>
 <p>點選琴鍵，再按新嘅英文字母、數字或標點鍵。重複嘅鍵會互換。轉八度時會沿用同一套排列。Esc 取消改鍵。</p>
-<label><input id="mods" type="checkbox" style="width:auto"> 啟用 Ctrl 低音及 Alt 高音</label>
-<p id="layerInfo"></p>
 <div class="row"><button id="remap">延音 · Shift</button><button id="defaults">還原預設按鍵</button></div><div id="mapping"></div>
 <div id="captureMsg" role="status"></div><small>設定自動儲存喺呢個瀏覽器。Space、Esc、方向鍵保留作控制用。</small></dialog>
 <script>
@@ -228,20 +229,24 @@ function xml(src){
 }
 const letters='ZSXDCVGBHNJMQ2W3ER5T6Y7UI',colors=['#64e1cf','#74b5ff','#9b99ff','#cc94ff','#ff91b3','#ffb478','#ffdf82']
 const names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')
-const starts=[0,3,15,27,39,51,63]
+const starts=[0,3,15,27,39,51,63,75]
+let left=27,right=39
+const pitch=j=>j<12?left+j:right+j-12
+const slot=i=>i>=left&&i<left+12?i-left:i>=right&&i<=right+12?12+i-right:-1
+const validPair=(l,h)=>starts.includes(l)&&starts.includes(h)&&h>=l+12
+let preferred=[27,39]
 const symbol={Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backquote:'`',Backslash:'\\'}
 const defaults=()=>[...[...letters].map(l=>(/\d/.test(l)?'Digit':'Key')+l),'Shift']
 const valid=c=>typeof c==='string'&&(/^(Key[A-Z]|Digit[0-9]|Shift)$/.test(c)||Object.hasOwn(symbol,c))
-let mods=true
-let bindings=defaults(),bank=3,wide=innerWidth>=950,capture=-1
+let bindings=defaults(),wide=innerWidth>=950,capture=-1
 try{
  const prefs=JSON.parse(localStorage.getItem('letsPiano.v2'))
  if(prefs&&Array.isArray(prefs.bindings)&&prefs.bindings.length===26&&prefs.bindings.every(valid)&&new Set(prefs.bindings).size===26)bindings=prefs.bindings
- if(typeof prefs?.mods==='boolean')mods=prefs.mods
+ if(Array.isArray(prefs?.hands)&&validPair(...prefs.hands))preferred=prefs.hands.slice(0,2)
  if(typeof prefs?.wide==='boolean')wide=prefs.wide
 }catch{}
 function save(){
- try{localStorage.setItem('letsPiano.v2',JSON.stringify({bindings,wide,mods}))}
+ try{localStorage.setItem('letsPiano.v2',JSON.stringify({bindings,wide,hands:preferred}))}
  catch{$('msg').textContent='瀏覽器未能儲存設定，今次使用仍然有效。'}
 }
 const label=c=>symbol[c]||c.replace(/^(Key|Digit)/,'')
@@ -264,91 +269,86 @@ for(let i=0;i<88;i++){
  keys.push({name,key,color,black,x:whites+(black?0:.5)})
  if(!black)whites++
 }
-// Keep physical note ownership separate from the temporary pitch range.
-const modifiers=new Map()
-let pinned=0
-const activeLayer=()=>[...modifiers.values()].at(-1)??pinned
-const layerStart=side=>Math.max(0,Math.min(63,starts[bank]+side*24))
-const aliasKeys=()=>['KeyA','KeyF','KeyK','KeyL','KeyO','KeyP','Digit0','Digit9','Digit8','KeyV','KeyU','KeyM','KeyN','KeyB','KeyX','Digit1','Digit4','KeyJ','KeyG','KeyH','KeyC','KeyT','KeyR','KeyE','KeyD','KeyQ','KeyI','KeyS','KeyW','KeyY','KeyZ'].filter(code=>!bindings.includes(code)).slice(0,2)
-function layerLabel(side){
- const alt=label(aliasKeys()[side===-1?0:1])
- return mods?(side===-1?'Ctrl':'Alt')+' / '+alt:alt
-}
-function setLayer(code,side){
- const old=activeLayer()
- if(side)modifiers.set(code,side)
- else modifiers.delete(code)
- if(old!==activeLayer()){layout();draw()}
+// Each physical key has exactly one pitch. The two hands never share a modifier.
+for(const start of starts){
+ if(start+12<=75)$('low').add(new Option(keys[start].name+' – '+keys[start+11].name,start))
+ if(start>=15)$('high').add(new Option(keys[start].name+' – '+keys[start+12].name,start))
 }
 function layout(){
- const layer=activeLayer()
- for(const [id,side] of [['low',-1],['high',1]]){
-  const el=$(id),a=layerStart(side)
-  el.textContent=(side<0?'↓ 低音 ':'↑ 高音 ')+layerLabel(side)
-  el.title=keys[a].name+' – '+keys[a+24].name
-  el.ariaPressed=layer===side
-  el.disabled=a===starts[bank]
- }
- const start=layerStart(layer),count=wide?52:15,offset=wide?0:keys[start].x-.5
+ for(const opt of $('low').options)opt.disabled=!validPair(+opt.value,right)
+ for(const opt of $('high').options)opt.disabled=!validPair(left,+opt.value)
+ $('low').value=left;$('high').value=right
+ const count=wide?52:15
  $('keys').classList.toggle('all',wide);$('roll').classList.toggle('all',wide)
  $('roll').style.setProperty('--step',100/count+'%')
  keys.forEach((k,i)=>{
   const {key,name,black}=k
-  k.center=(k.x-offset)*100/count
-  k.bound=i>=start&&i<=start+24
-  const side=[0,-1,1].find(d=>i>=layerStart(d)&&i<=layerStart(d)+24)
-  k.side=k.bound?0:side
-  k.letter=k.bound?label(bindings[i-start]):side!==undefined?label(bindings[i-layerStart(side)]):name
-  k.text=k.side?(side<0?'↓ ':'↑ ')+k.letter:k.letter
-  key.classList.toggle('low',k.side===-1);key.classList.toggle('high',k.side===1)
+  const j=slot(i)
+  // In zoom view omit any unassigned octaves between the hands.
+  k.center=(wide?k.x:k.x-keys[j<12?left:right].x+.5+(j>=12?7:0))*100/count
+  k.bound=j>=0
+  k.letter=k.text=k.bound?label(bindings[j]):name
+  key.classList.toggle('low',j>=0&&j<12);key.classList.toggle('high',j>=12)
   key.hidden=!wide&&!k.bound
   key.style.display=key.hidden?'none':'flex'
   key.style.left=k.center+'%';key.style.width=(black?.59:1)*100/count+'%'
   key.classList.toggle('bound',k.bound);key.classList.toggle('unbound',!k.bound)
-  key.ariaLabel=name+(k.bound||k.side?' '+k.text:'')
+  key.ariaLabel=name+(k.bound?' '+k.text:'')
   key.title=key.ariaLabel;key.replaceChildren()
-  if(k.bound||k.side){const b=document.createElement('b');b.textContent=k.letter;key.append(b)}
+  if(k.bound){const b=document.createElement('b');b.textContent=k.letter;key.append(b)}
   if(!black){const small=document.createElement('small');small.textContent=name;key.append(small)}
  })
- $('prev').disabled=bank===0;$('next').disabled=bank===starts.length-1
- $('range').textContent=keys[start].name+' – '+keys[start+24].name
+ $('prev').disabled=!shifted(-1);$('next').disabled=!shifted(1)
+ $('range').textContent=left+12===right?keys[left].name+' – '+keys[right+12].name:'雙手'
+ $('handsNow').textContent='雙手和弦　'+[0,12,16,19].map(j=>label(bindings[j])).join(' + ')
  $('wide').textContent=wide?'放大琴鍵':'全琴 88 鍵'
  $('wide').classList.toggle('active',wide)
  $('pedal').textContent=$('remap').textContent='延音 · '+label(bindings[25])
  $('roll').replaceChildren();visible.clear()
 }
-function clearLayer(){
- const old=activeLayer()
- modifiers.clear();pinned=0
- if(old)layout()
+function shifted(delta){
+ const a=starts[starts.indexOf(left)+delta],b=starts[starts.indexOf(right)+delta]
+ return validPair(a,b)?[a,b]:null
+}
+function setHands(a,b){
+ if(!validPair(a,b))return
+ left=a;right=b
+ if($('song').selectedIndex<3)preferred=[left,right]
+ save();layout();draw()
 }
 function changeBank(delta){
- clearLayer()
- bank=Math.max(0,Math.min(starts.length-1,bank+delta))
- layout();draw()
+ const pair=shifted(delta)
+ if(pair)setHands(...pair)
 }
 function mapping(){
- $('mods').checked=mods
- $('layerInfo').textContent='按住 '+layerLabel(-1)+' 彈低音，'+layerLabel(1)+' 彈高音。每邊移兩個八度，到琴端會縮短。瀏覽器可能攔截 Ctrl + W 等組合，建議用 '+aliasKeys().map(label).join('、')+' 代替。改鍵時會自動選用未佔用嘅後備鍵。'
  $('mapping').replaceChildren()
  bindings.slice(0,25).forEach((c,j)=>{
   const b=document.createElement('button'),v=document.createElement('b')
-  b.textContent=keys[starts[bank]+j].name
+  if(j===0||j===12){
+   const heading=document.createElement('h3')
+   heading.textContent=j===0?'左手':'右手'
+   $('mapping').append(heading)
+  }
+  b.textContent=keys[pitch(j)].name
   v.textContent=capture===j?'…':label(c);b.append(v)
   b.classList.toggle('capture',capture===j)
   b.onclick=()=>{capture=j;mapping()}
   $('mapping').append(b)
  })
- $('captureMsg').textContent=capture<0?'請選擇要修改嘅按鍵':'請按新鍵 · '+(capture===25?'延音':keys[starts[bank]+capture].name)
+ $('captureMsg').textContent=capture<0?'請選擇要修改嘅按鍵':'請按新鍵 · '+(capture===25?'延音':keys[pitch(capture)].name)
 }
-const demos=['334554321123322-334554321123211-22312343123432125334554321123211-','1155665-4433221-5544332-5544332-1155665-4433221-','12311231345-345-565431--565431--151-151-','135864251---']
+const demos=['334554321123322-334554321123211-22312343123432125334554321123211-','1155665-4433221-5544332-5544332-1155665-4433221-','12311231345-345-565431--565431--151-151-']
 function demo(index){
  let out=[],beat=.6
+ if(index===3){
+  const chords=[[48,60,64,67],[57,60,64,69],[53,60,65,69],[55,62,67,71],[48,60,64,67]]
+  return chords.flatMap((chord,j)=>chord.map(p=>({p,t:j*2,d:1.5})))
+ }
  for(const [j,s] of [...demos[index]].entries()){
   if(s==='-')continue
   let p=60+[0,2,4,5,7,9,11,12][s-1]
   out.push({p,t:j*beat,d:demos[index][j+1]==='-'?1.08:.48})
-  if(index===3)out.push({p:48+(p-60)%12,t:j*beat,d:.48})
+
  }
  return out
 }
@@ -425,22 +425,27 @@ function load(){
   const i=p-21,at=t-raw[0].t+1,id=i+'-'+Math.round(at*1000)
   if(!seen.has(id)){notes.push({i,t:at,d:Math.max(.06,d)});seen.add(id)}
  }
+ ;[left,right]=s===3?[27,39]:preferred
  if(s===4){
-  const scores=starts.map(start=>notes.slice(0,64).reduce((score,n)=>{
-   if(n.i>=start&&n.i<=start+24)return score+1.25
-   return score+(n.i>=start-24&&n.i<=start+48?1:0)
-  },0))
-  bank=scores[3]===Math.max(...scores)?3:scores.indexOf(Math.max(...scores))
- }else bank=3
+  // Choose both ranges together once, never retune while a chord is held.
+  const counts=Array(88).fill(0)
+  for(const n of notes)counts[n.i]++
+  const score=(a,b)=>counts.slice(a,a+12).concat(counts.slice(b,b+13)).reduce((v,c)=>v+c,0)
+  let best=score(left,right)
+  for(const a of starts)for(const b of starts){
+   if(!validPair(a,b))continue
+   const value=score(a,b)
+   if(value>best){best=value;left=a;right=b}
+  }
+ }
  layout()
  total=notes.reduce((v,n)=>Math.max(v,n.t+n.d),0)+.4
  $('seek').max=total
- $('meta').textContent=(s===4?'匯入曲目':s===0?'貝多芬  ·  100 BPM':'100 BPM')+'  ·  '+notes.length+' 音符'
+ $('meta').textContent=(s===4?'匯入曲目':s===0?'貝多芬  ·  100 BPM':s===3?'雙手  ·  120 BPM':'100 BPM')+'  ·  '+notes.length+' 音符'
  if(s===4&&custom.length>raw.length)$('msg').textContent='已略過 '+(custom.length-raw.length)+' 個超出 A0 – C8 嘅音符'
  reset()
 }
 function pause(){
- clearLayer()
  playing=false
  for(const stop of voices)stop()
  for(const id of held.keys())release(id)
@@ -487,21 +492,13 @@ function draw(){
   const n=notes[j],k=keys[n.i]
   if(n.hit||n.miss)continue
   if((waiting&&n.t-pos<.035)||(mode()===0&&Math.abs(n.t-pos)<=windowSec()))lit.add(n.i)
-  if(!k.bound&&!outside&&n.t-pos<1.4){
-   if(k.side)outside=layerLabel(k.side)+' + '+k.letter
-   else if(k.side===0)outside='原位 '+k.letter
-   else outside=(n.i<starts[bank]?'← ':'→ ')+k.name
-  }
+  if(!k.bound&&!outside&&n.t-pos<1.4)outside=(wide?'點琴鍵 ':'全琴 ')+k.name
   if(k.key.hidden)continue
   wanted.add(n)
   let el=visible.get(n)
   if(!el){
    const width=(k.black?.56:.8)*100/(wide?52:15)
    el=document.createElement('div');el.className='note';el.textContent=k.letter
-   if(k.side){
-    const mark=document.createElement('em');mark.textContent=k.side<0?'↓':'↑'
-    el.classList.add('side');el.append(mark)
-   }
    el.title=k.name
    el.style.cssText='--c:'+k.color+';left:'+(k.center-width/2)+'%;width:'+width+'%;height:max(21px,'+Math.min(75,n.d*18)+'%)'
    $('roll').append(el);visible.set(n,el)
@@ -540,16 +537,14 @@ $('wide').onclick=()=>{wide=!wide;save();layout();draw()}
 $('prev').onclick=()=>changeBank(-1)
 $('next').onclick=()=>changeBank(1)
 $('pedal').onclick=()=>{locked=!locked;pedal()}
-for(const [id,side] of [['low',-1],['high',1]])$(id).onclick=()=>{
- pinned=pinned===side?0:side;layout();draw()
-}
-$('mods').onchange=e=>{mods=e.target.checked;save();mapping();layout();draw()}
+$('low').onchange=e=>{setHands(+e.target.value,right);e.target.blur()}
+$('high').onchange=e=>{setHands(left,+e.target.value);e.target.blur()}
 $('gear').onclick=()=>{
  pause();draw();capture=-1;mapping()
  $('settings').showModal()
 }
 $('remap').onclick=()=>{capture=25;mapping()}
-$('defaults').onclick=()=>{bindings=defaults();mods=true;capture=-1;save();layout();mapping();draw()}
+$('defaults').onclick=()=>{bindings=defaults();capture=-1;save();layout();mapping();draw()}
 $('done').onclick=()=>$('settings').close()
 window.onkeydown=e=>{
  if(e.metaKey||$('helpBox').open||e.isComposing)return
@@ -567,21 +562,8 @@ window.onkeydown=e=>{
   if(j>=0)bindings[j]=bindings[capture]
   bindings[capture]=code;capture=-1;save();layout();mapping();draw();return
  }
- const isCtrl=code==='ControlLeft'||code==='ControlRight'
- const isAlt=code==='AltLeft'||code==='AltRight'
- if((!mods&&(e.ctrlKey||e.altKey))||e.getModifierState('AltGraph'))return
- if(mods&&(isCtrl||isAlt)){
-  if(!e.repeat)setLayer(code,isCtrl?-1:1)
-  if(isAlt)e.preventDefault()
-  return
- }
- const [low,high]=aliasKeys()
- if(!e.ctrlKey&&!e.altKey&&(code===low||code===high)){
-  e.preventDefault()
-  if(!e.repeat)setLayer(code,code===low?-1:1)
-  return
- }
- if((e.ctrlKey||e.altKey)&&!bindings.includes(code))return
+ if(e.ctrlKey||e.altKey||e.getModifierState('AltGraph'))return
+ if(e.target.matches('select')&&e.key.startsWith('Arrow'))return
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
  if(e.code==='Escape'){reset();return}
  
@@ -594,11 +576,9 @@ window.onkeydown=e=>{
  if(e.repeat)return
  if(j===25){pedalKeys.add(e.code);pedal();return}
  const id='keyboard'+e.code
- const side=e.ctrlKey&&e.altKey?activeLayer():e.ctrlKey?-1:e.altKey?1:activeLayer()
- physical.set(e.code,id);press(layerStart(side)+j,id)
+ physical.set(e.code,id);press(pitch(j),id)
 }
 window.onkeyup=e=>{
- if(modifiers.has(e.code))setLayer(e.code,0)
  if(pedalKeys.delete(e.code))pedal()
  release(physical.get(e.code));physical.delete(e.code)
 }
