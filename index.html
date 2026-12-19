@@ -54,17 +54,16 @@ main:fullscreen #stage{height:calc(100dvh - 402px)}
 @media(max-width:850px){#tools{padding:10px}#stage{height:36dvh}#tools button,#tools select{padding:0 7px;font-size:12px}.all .key b,.all .key small,.all .note{font-size:8px}.all .black b{display:none}}
 @media(max-width:580px){#tools{justify-content:center}#range{min-width:72px}#tools .row{gap:4px}.all .key small{display:none}#stage #score,#stage #status{font-size:10px;padding:4px}#stage{height:32dvh}.all .note{font-size:7px}footer{padding:5px 12px 10px}.key b{padding:2px}#settings{padding:14px}}
 
-#zones{display:flex;gap:10px}
+#zones{display:flex;gap:10px;align-items:center}
 #zones label{display:flex;align-items:center;gap:6px;font-size:13px}
 #zones select{color:inherit;padding:0 6px}
-#zones label:first-child,.key.low b{color:#65e3d0}
-#zones label:last-child,.key.high b{color:#ffb991}
-.key.low:not(.black) b{color:#106d63}.key.high:not(.black) b{color:#9c4615}
+.key b.lo{color:#65e3d0}
+.key b.hi{color:#ffb991}
+#octave{font-weight:600}
+.key:not(.black) b.lo{color:#106d63}.key:not(.black) b.hi{color:#9c4615}
 .key.bound.low{border-bottom:4px solid #56c3b4}.key.bound.high{border-bottom:4px solid #ffa977}
 #mapping h3{grid-column:1/-1;margin:0;font-size:14px}
-#mapping h3:first-child{color:#65e3d0}#mapping h3:not(:first-child){color:#ffb991}#mapping h3.jump{color:#dfd4ff}
-#keys.jumping{border-top-color:#81ffcc;box-shadow:0 -2px 16px #81ffcc}
-#range.jumping{color:#81ffcc}
+#mapping h3:first-child{color:#65e3d0}#mapping h3:not(:first-child){color:#ffb991}
 #settings{max-height:92dvh}
 #settings .row:first-child{position:sticky;top:-15px;background:#212132;padding:6px 0;z-index:2}
 #handsNow{font-variant-numeric:tabular-nums;color:#dfd4ff}
@@ -81,21 +80,21 @@ main:fullscreen #stage{height:calc(100dvh - 402px)}
 <div id="stage"><canvas></canvas><div id="roll"></div><div id="status"></div><div id="score"></div></div>
 <div id="keys"></div>
 <div id="tools"><div class="row"><button id="wide">全琴 88 鍵</button><button id="prev" aria-label="降低八度">←</button><span id="range"></span><button id="next" aria-label="升高八度">→</button></div>
-<div id="zones"><label>左手<select id="low" aria-label="左手音域"></select></label><label>右手<select id="high" aria-label="右手音域"></select></label></div>
+<div id="zones"><label>音域<select id="octave" aria-label="音域"></select></label><small>F1–F7 直接切換</small></div>
 <div class="row"><button id="pedal">延音 · Shift</button><button id="gear" data-icon="gear">按鍵設定</button></div></div>
-<footer><div class="row"><span data-icon="volume"></span><input type="range" id="vol" aria-label="音量" value="65"></div><div class="hint"><kbd>Space</kbd>　播放 / 暫停　　 <span id="handsNow">雙手和弦</span>　 <span id="jumpNow"></span></div><div id="time"></div></footer>
+<footer><div class="row"><span data-icon="volume"></span><input type="range" id="vol" aria-label="音量" value="65"></div><div class="hint"><kbd>Space</kbd>　播放 / 暫停　　 <span id="handsNow">雙手和弦</span></div><div id="time"></div></footer>
 </main><p id="msg" role="alert"></p>
 <dialog id="helpBox"><h2>開始彈琴</h2>
 <p>按 Space 開始或暫停，Esc 重新開始。彩色音符到達發光線時，按對應字母、數字或直接點琴鍵。</p>
+<p>電腦鍵盤好似琴鍵咁由左到右排：下排 Z X C V B N M , . / 係低音白鍵（C3–E4），上面 S D G H J L ; 係黑鍵；上排 Q W E R T Y U I O P [ ] 係高音白鍵（C4–G5），數字 2 3 5 6 7 9 0 = 係黑鍵。兩排加埋差唔多兩個半八度，唔使移動就可以彈。</p>
 <p>節奏挑戰會自動跳過漏音，容許前後 180 毫秒。等音練習會等你彈啱先行，和弦可以逐粒按。自動演奏可試聽，自由彈奏可隨意練習。</p>
-<p>左手青色底線，右手橙色底線。兩邊可以同時按，亦可各自放開。預設同時按 Z、Q、E、T，就係左手 C3 配右手 C4、E4、G4。按住 Shift 延音。</p>
-<p>想即時跳去其他音域：按住 A 左手低八度、按住 K 左手高八度；按住 1 右手低八度、按住 8 右手高八度。放開就返回原位，已按住嘅音會繼續響。音符超出目前音域時，上方會提示要按住邊個鍵。</p>
-<p>可分別揀左右手音域，或按 ← → 一齊移動。放大時兩組琴鍵會並排，中間相隔嘅音會隱藏。全琴模式可直接點選其餘琴鍵。匯入琴譜時會按音符分佈建議左右手音域。</p>
+<p>下排青色底線，上排橙色底線，C4–E4 兩排都按得到。同時按 Z、Q、E、T 就係 C3 配 C4、E4、G4。按住 Shift 延音。</p>
+<p>按 F1–F7 直接跳去第 1–7 個八度（例如 F2 = 由 C2 開始），亦可以用 ← → 或「音域」選單。音符超出目前音域時，上方會提示要按邊個 F 鍵。全琴模式可直接點選其餘琴鍵。匯入琴譜時會自動揀覆蓋最多音符嘅音域。</p>
 <p>匯入 MIDI 或未壓縮 MusicXML（最多 5 MB），只在本機處理。拖動進度條重練指定位置。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
 <dialog id="settings"><div class="row"><h2>按鍵設定</h2><button id="done" class="primary">完成</button></div>
-<p>點選琴鍵或跳八度鍵，再按新嘅英文字母、數字或標點鍵。重複嘅鍵會互換。轉八度時會沿用同一套排列。Esc 取消改鍵。</p>
+<p>點選琴鍵，再按新嘅英文字母、數字或標點鍵。重複嘅鍵會互換。轉八度時會沿用同一套排列。Esc 取消改鍵。</p>
 <div class="row"><button id="remap">延音 · Shift</button><button id="defaults">還原預設按鍵</button></div><div id="mapping"></div>
-<div id="captureMsg" role="status"></div><small>設定自動儲存喺呢個瀏覽器。Space、Esc、方向鍵保留作控制用。</small></dialog>
+<div id="captureMsg" role="status"></div><small>設定自動儲存喺呢個瀏覽器。Space、Esc、方向鍵同 F1–F7 保留作控制用。</small></dialog>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
@@ -230,41 +229,36 @@ function xml(src){
  }
  return out
 }
-const letters='ZSXDCVGBHNJMQ2W3ER5T6Y7UI',colors=['#64e1cf','#74b5ff','#9b99ff','#cc94ff','#ff91b3','#ffb478','#ffdf82']
+// Keys run left to right like a piano. Each entry is [key code, semitones above the lowest C].
+const rows=[['KeyZ',0],['KeyS',1],['KeyX',2],['KeyD',3],['KeyC',4],['KeyV',5],['KeyG',6],['KeyB',7],['KeyH',8],['KeyN',9],['KeyJ',10],['KeyM',11],['Comma',12],['KeyL',13],['Period',14],['Semicolon',15],['Slash',16],
+ ['KeyQ',12],['Digit2',13],['KeyW',14],['Digit3',15],['KeyE',16],['KeyR',17],['Digit5',18],['KeyT',19],['Digit6',20],['KeyY',21],['Digit7',22],['KeyU',23],['KeyI',24],['Digit9',25],['KeyO',26],['Digit0',27],['KeyP',28],['BracketLeft',29],['Equal',30],['BracketRight',31]]
+const offsets=rows.map(r=>r[1]),LOWER=17,PEDAL=rows.length,SPAN=32
+const colors=['#64e1cf','#74b5ff','#9b99ff','#cc94ff','#ff91b3','#ffb478','#ffdf82']
 const names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')
-const starts=[0,3,15,27,39,51,63,75]
-let left=27,right=39,jumpLow=0,jumpHigh=0
-const jumpHeld=new Map()
-// Effective start of each hand, including any octave jump that is being held.
-const lowStart=()=>left+12*jumpLow,highStart=()=>right+12*jumpHigh
-const pitch=(j,base)=>{const p=j<12?(base?left:lowStart())+j:(base?right:highStart())+j-12;return p>=0&&p<88?p:-1}
-const validPair=(l,h)=>starts.includes(l)&&starts.includes(h)&&h>=l+12
-let preferred=[27,39]
+// Octave n starts the lower row on Cn; octave 0 reaches down to A0.
+let octave=3,preferred=3
+const start=(n=octave)=>12*n-9
+const validOctave=n=>Number.isInteger(n)&&n>=0&&n<=7
+const pitch=j=>{const p=start()+offsets[j];return p>=0&&p<88?p:-1}
 const symbol={Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backquote:'`',Backslash:'\\'}
-// 0–24 notes, 25 sustain, 26–29 hold-to-jump keys (left down/up, right down/up).
-const jumpDefaults=['KeyA','KeyK','Digit1','Digit8'],jumpNames=['左手 ↓ 八度','左手 ↑ 八度','右手 ↓ 八度','右手 ↑ 八度']
-const spares=['KeyF','KeyL','KeyO','KeyP','Digit4','Digit9','Digit0','Semicolon','Comma','Period','Slash']
-const defaults=()=>[...[...letters].map(l=>(/\d/.test(l)?'Digit':'Key')+l),'Shift',...jumpDefaults]
+const defaults=()=>[...rows.map(r=>r[0]),'Shift']
 const valid=c=>typeof c==='string'&&(/^(Key[A-Z]|Digit[0-9]|Shift)$/.test(c)||Object.hasOwn(symbol,c))
 let bindings=defaults(),wide=innerWidth>=950,capture=-1
 try{
- const prefs=JSON.parse(localStorage.getItem('letsPiano.v2'))
+ const prefs=JSON.parse(localStorage.getItem('letsPiano.v3'))||JSON.parse(localStorage.getItem('letsPiano.v2'))
  const b=prefs?.bindings
- if(Array.isArray(b)&&(b.length===26||b.length===30)&&b.every(valid)&&new Set(b).size===b.length){
-  bindings=b.slice()
-  // Older saves have no jump keys: add the defaults, or a free key if one is taken.
-  for(const c of jumpDefaults.slice(bindings.length-26))bindings.push(bindings.includes(c)?spares.find(x=>!bindings.includes(x)&&!jumpDefaults.includes(x)):c)
- }
- if(Array.isArray(prefs?.hands)&&validPair(...prefs.hands))preferred=prefs.hands.slice(0,2)
+ // Bindings saved for the old two-hand layout do not carry over.
+ if(Array.isArray(b)&&b.length===PEDAL+1&&b.every(valid)&&new Set(b).size===b.length)bindings=b
+ if(validOctave(prefs?.octave))preferred=prefs.octave
  if(typeof prefs?.wide==='boolean')wide=prefs.wide
 }catch{}
 function save(){
- try{localStorage.setItem('letsPiano.v2',JSON.stringify({bindings,wide,hands:preferred}))}
+ try{localStorage.setItem('letsPiano.v3',JSON.stringify({bindings,wide,octave:preferred}))}
  catch{$('msg').textContent='瀏覽器未能儲存設定，今次使用仍然有效。'}
 }
 const label=c=>symbol[c]||c.replace(/^(Key|Digit)/,'')
 const keys=[],pointers=new Map(),physical=new Map()
-let whites=0,count=15
+let whites=0,count=19
 for(let i=0;i<88;i++){
  const p=i+21,name=names[p%12]+(Math.floor(p/12)-1),black=name.includes('♯')
  const key=document.createElement('button'),color=colors[(whites+5)%7]
@@ -282,22 +276,16 @@ for(let i=0;i<88;i++){
  keys.push({name,key,color,black,x:whites+(black?0:.5)})
  if(!black)whites++
 }
-// Each physical key has exactly one pitch. The two hands never share a modifier.
-for(const start of starts){
- if(start+12<=75)$('low').add(new Option(keys[start].name+' – '+keys[start+11].name,start))
- if(start>=15)$('high').add(new Option(keys[start].name+' – '+keys[start+12].name,start))
-}
+const span=n=>{const a=Math.max(0,start(n)),b=Math.min(87,start(n)+SPAN-1);return keys[a].name+' – '+keys[b].name}
+for(let n=0;n<=7;n++)$('octave').add(new Option((n?'F'+n+'  ':'')+span(n),n))
 function layout(){
- for(const opt of $('low').options)opt.disabled=!validPair(+opt.value,right)
- for(const opt of $('high').options)opt.disabled=!validPair(left,+opt.value)
- $('low').value=left;$('high').value=right
- const L=lowStart(),R=highStart()
+ $('octave').value=octave
  let hidden=0
  keys.forEach((k,i)=>{
-  k.lowJ=i>=L&&i<L+12?i-L:-1
-  k.highJ=i>=R&&i<=R+12?12+i-R:-1
-  k.bound=k.lowJ>=0||k.highJ>=0
-  // In zoom view omit every unassigned key, so the two hands sit side by side.
+  k.slots=[]
+  offsets.forEach((o,j)=>{if(start()+o===i)k.slots.push(j)})
+  k.bound=k.slots.length>0
+  // In zoom view show only the keys the computer keyboard reaches.
   if(!k.bound&&!k.black)hidden++
   k.cx=k.x-hidden
  })
@@ -305,88 +293,59 @@ function layout(){
  $('keys').classList.toggle('all',wide);$('roll').classList.toggle('all',wide)
  $('roll').style.setProperty('--step',100/count+'%')
  keys.forEach((k,i)=>{
-  const {key,name,black,lowJ,highJ}=k
+  const {key,name,black,slots}=k
   k.center=(wide?k.x:k.cx)*100/count
-  k.letter=k.text=k.bound?[lowJ,highJ].filter(j=>j>=0).map(j=>label(bindings[j])).join('/'):name
-  key.classList.toggle('low',lowJ>=0);key.classList.toggle('high',highJ>=0)
+  // Notes and prompts name one key: the upper row where both rows reach.
+  k.letter=k.text=k.bound?label(bindings[slots.at(-1)]):name
+  key.classList.toggle('low',slots.some(j=>j<LOWER));key.classList.toggle('high',slots.some(j=>j>=LOWER))
   key.hidden=!wide&&!k.bound
   key.style.display=key.hidden?'none':'flex'
   key.style.left=k.center+'%';key.style.width=(black?.59:1)*100/count+'%'
   key.classList.toggle('bound',k.bound);key.classList.toggle('unbound',!k.bound)
-  key.ariaLabel=name+(k.bound?' '+k.text:'')
+  key.ariaLabel=name+(k.bound?' '+slots.map(j=>label(bindings[j])).join(' / '):'')
   key.title=key.ariaLabel;key.replaceChildren()
-  if(k.bound){const b=document.createElement('b');b.textContent=k.letter;key.append(b)}
+  for(const j of slots){const b=document.createElement('b');b.textContent=label(bindings[j]);b.className=j<LOWER?'lo':'hi';key.append(b)}
   if(!black){const small=document.createElement('small');small.textContent=name;key.append(small)}
  })
- $('prev').disabled=!shifted(-1);$('next').disabled=!shifted(1)
- const jumped=jumpLow||jumpHigh,sign=d=>d<0?'↓':'↑'
- $('range').textContent=jumped?[jumpLow&&'左'+sign(jumpLow),jumpHigh&&'右'+sign(jumpHigh)].filter(Boolean).join(' '):left+12===right?keys[left].name+' – '+keys[right+12].name:'雙手'
- $('range').classList.toggle('jumping',!!jumped);$('keys').classList.toggle('jumping',!!jumped)
- $('jumpNow').textContent='跳八度　左 '+label(bindings[26])+' / '+label(bindings[27])+'　右 '+label(bindings[28])+' / '+label(bindings[29])
- $('handsNow').textContent='雙手和弦　'+[0,12,16,19].map(j=>label(bindings[j])).join(' + ')
+ $('prev').disabled=octave<=0;$('next').disabled=octave>=7
+ $('range').textContent=span(octave)
+ // Show the chord with the upper-row key wherever both rows reach a note.
+ $('handsNow').textContent='和弦　'+[0,12,16,19].map(o=>label(bindings[offsets.lastIndexOf(o)])).join(' + ')
  $('wide').textContent=wide?'放大琴鍵':'全琴 88 鍵'
  $('wide').classList.toggle('active',wide)
- $('pedal').textContent=$('remap').textContent='延音 · '+label(bindings[25])
+ $('pedal').textContent=$('remap').textContent='延音 · '+label(bindings[PEDAL])
  $('roll').replaceChildren();visible.clear()
 }
-function shifted(delta){
- const a=starts[starts.indexOf(left)+delta],b=starts[starts.indexOf(right)+delta]
- return validPair(a,b)?[a,b]:null
-}
-function setHands(a,b){
- if(!validPair(a,b))return
- left=a;right=b
- if($('song').selectedIndex<3)preferred=[left,right]
+function setOctave(n){
+ if(!validOctave(n)||n===octave)return
+ octave=n
+ if($('song').selectedIndex<3)preferred=octave
  save();layout();draw()
 }
-function applyJump(){
- const held=new Set(jumpHeld.values())
- const want=(down,up)=>(held.has(down)?-1:0)+(held.has(up)?1:0)
- let a=want(26,27),b=want(28,29)
- // Skip a jump that would push the whole hand off the 88 keys.
- if(left+12*a<0||left+12*a>87)a=0
- if(right+12*b<0||right+12*b>87)b=0
- if(a===jumpLow&&b===jumpHigh)return
- jumpLow=a;jumpHigh=b;layout();draw()
-}
-function jumpHint(i){
- for(const [b,hand,d] of [[26,0,-1],[27,0,1],[28,1,-1],[29,1,1]]){
-  const j=i-(hand?right:left)-12*d
-  if(j>=0&&j<(hand?13:12))return '按住 '+label(bindings[b])+' + '+label(bindings[hand*12+j])
- }
- return ''
-}
-function changeBank(delta){
- const pair=shifted(delta)
- if(pair)setHands(...pair)
+function changeBank(delta){setOctave(octave+delta)}
+function octaveHint(i){
+ // Nearest octave whose keys reach note i, as an F-key name.
+ const options=[1,2,3,4,5,6,7].filter(n=>i>=start(n)&&i<start(n)+SPAN)
+ if(!options.length)return ''
+ const n=options.reduce((a,b)=>Math.abs(b-octave)<Math.abs(a-octave)?b:a)
+ return '按 F'+n+' · '+keys[i].name
 }
 function mapping(){
  $('mapping').replaceChildren()
- bindings.slice(0,25).forEach((c,j)=>{
+ bindings.slice(0,PEDAL).forEach((c,j)=>{
   const b=document.createElement('button'),v=document.createElement('b')
-  if(j===0||j===12){
+  if(j===0||j===LOWER){
    const heading=document.createElement('h3')
-   heading.textContent=j===0?'左手':'右手'
+   heading.textContent=j===0?'下排（低音）':'上排（高音）'
    $('mapping').append(heading)
   }
-  b.textContent=keys[pitch(j,true)]?.name||'—'
+  b.textContent=keys[pitch(j)]?.name||'—'
   v.textContent=capture===j?'…':label(c);b.append(v)
   b.classList.toggle('capture',capture===j)
   b.onclick=()=>{capture=j;mapping()}
   $('mapping').append(b)
  })
- const heading=document.createElement('h3')
- heading.className='jump';heading.textContent='跳八度（按住）'
- $('mapping').append(heading)
- jumpNames.forEach((name,n)=>{
-  const j=26+n,b=document.createElement('button'),v=document.createElement('b')
-  b.textContent=name
-  v.textContent=capture===j?'…':label(bindings[j]);b.append(v)
-  b.classList.toggle('capture',capture===j)
-  b.onclick=()=>{capture=j;mapping()}
-  $('mapping').append(b)
- })
- $('captureMsg').textContent=capture<0?'請選擇要修改嘅按鍵':'請按新鍵 · '+(capture===25?'延音':capture>25?jumpNames[capture-26]:keys[pitch(capture,true)]?.name)
+ $('captureMsg').textContent=capture<0?'請選擇要修改嘅按鍵':'請按新鍵 · '+(capture===PEDAL?'延音':keys[pitch(capture)]?.name||'—')
 }
 const demos=['334554321123322-334554321123211-22312343123432125334554321123211-','1155665-4433221-5544332-5544332-1155665-4433221-','12311231345-345-565431--565431--151-151-']
 function demo(index){
@@ -476,18 +435,12 @@ function load(){
   const i=p-21,at=t-raw[0].t+1,id=i+'-'+Math.round(at*1000)
   if(!seen.has(id)){notes.push({i,t:at,d:Math.max(.06,d)});seen.add(id)}
  }
- ;[left,right]=s===3?[27,39]:preferred
+ octave=s===3?3:preferred
  if(s===4){
-  // Choose both ranges together once, never retune while a chord is held.
-  const counts=Array(88).fill(0)
-  for(const n of notes)counts[n.i]++
-  const score=(a,b)=>counts.slice(a,a+12).concat(counts.slice(b,b+13)).reduce((v,c)=>v+c,0)
-  let best=score(left,right)
-  for(const a of starts)for(const b of starts){
-   if(!validPair(a,b))continue
-   const value=score(a,b)
-   if(value>best){best=value;left=a;right=b}
-  }
+  // Choose the octave that reaches the most notes, once per score.
+  const reach=n=>notes.filter(x=>x.i>=start(n)&&x.i<start(n)+SPAN).length
+  let best=reach(octave)
+  for(let n=0;n<=7;n++)if(reach(n)>best){best=reach(n);octave=n}
  }
  layout()
  total=notes.reduce((v,n)=>Math.max(v,n.t+n.d),0)+.4
@@ -543,7 +496,7 @@ function draw(){
   const n=notes[j],k=keys[n.i]
   if(n.hit||n.miss)continue
   if((waiting&&n.t-pos<.035)||(mode()===0&&Math.abs(n.t-pos)<=windowSec()))lit.add(n.i)
-  if(!k.bound&&!outside&&n.t-pos<1.4)outside=jumpHint(n.i)||(wide?'點琴鍵 ':'全琴 ')+k.name
+  if(!k.bound&&!outside&&n.t-pos<1.4)outside=octaveHint(n.i)||(wide?'點琴鍵 ':'全琴 ')+k.name
   if(k.key.hidden)continue
   wanted.add(n)
   let el=visible.get(n)
@@ -588,13 +541,12 @@ $('wide').onclick=()=>{wide=!wide;save();layout();draw()}
 $('prev').onclick=()=>changeBank(-1)
 $('next').onclick=()=>changeBank(1)
 $('pedal').onclick=()=>{locked=!locked;pedal()}
-$('low').onchange=e=>{setHands(+e.target.value,right);e.target.blur()}
-$('high').onchange=e=>{setHands(left,+e.target.value);e.target.blur()}
+$('octave').onchange=e=>{setOctave(+e.target.value);e.target.blur()}
 $('gear').onclick=()=>{
  pause();draw();capture=-1;mapping()
  $('settings').showModal()
 }
-$('remap').onclick=()=>{capture=25;mapping()}
+$('remap').onclick=()=>{capture=PEDAL;mapping()}
 $('defaults').onclick=()=>{bindings=defaults();capture=-1;save();layout();mapping();draw()}
 $('done').onclick=()=>$('settings').close()
 window.onkeydown=e=>{
@@ -605,9 +557,9 @@ window.onkeydown=e=>{
   e.preventDefault()
   if(e.repeat)return
   if(code==='Escape'){capture=-1;mapping();return}
-  if(!valid(code)||code==='Shift'&&capture!==25){$('captureMsg').textContent='請用英文字母、數字或標點鍵。Shift 只可用作延音。';return}
+  if(!valid(code)||code==='Shift'&&capture!==PEDAL){$('captureMsg').textContent='請用英文字母、數字或標點鍵。Shift 只可用作延音。';return}
   const j=bindings.indexOf(code)
-  if(j>=0&&capture===25&&bindings[25]==='Shift'){
+  if(j>=0&&capture===PEDAL&&bindings[PEDAL]==='Shift'){
    $('captureMsg').textContent='呢個鍵已經用嚟彈琴，請先改走佢或揀一個未用嘅鍵。';return
   }
   if(j>=0)bindings[j]=bindings[capture]
@@ -618,6 +570,7 @@ window.onkeydown=e=>{
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
  if(e.code==='Escape'){reset();return}
  
+ if(/^F[1-7]$/.test(e.code)){e.preventDefault();setOctave(+e.code[1]);return}
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
   e.preventDefault();if(!e.repeat)changeBank(e.code==='ArrowLeft'?-1:1);return
  }
@@ -625,8 +578,7 @@ window.onkeydown=e=>{
  if(j<0)return
  e.preventDefault()
  if(e.repeat)return
- if(j===25){pedalKeys.add(e.code);pedal();return}
- if(j>25){jumpHeld.set(e.code,j);applyJump();return}
+ if(j===PEDAL){pedalKeys.add(e.code);pedal();return}
  const p=pitch(j)
  if(p<0)return
  const id='keyboard'+e.code
@@ -634,10 +586,9 @@ window.onkeydown=e=>{
 }
 window.onkeyup=e=>{
  if(pedalKeys.delete(e.code))pedal()
- if(jumpHeld.delete(e.code))applyJump()
  release(physical.get(e.code));physical.delete(e.code)
 }
-window.onblur=()=>{jumpHeld.clear();applyJump();pause();draw()}
+window.onblur=()=>{pause();draw()}
 document.querySelectorAll('dialog').forEach(d=>$('dialogs').append(d))
 load();requestAnimationFrame(frame)
 </script></html>
